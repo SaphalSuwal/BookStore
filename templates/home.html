@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container home-container">
+    <h1>Welcome to the Online Bookstore 📚</h1>
+    <p>Find your favorite books, add new ones, and manage your inventory easily.</p>
+
+    <div class="home-buttons">
+        {% if current_user.is_authenticated %}
+            <a href="{{ url_for('main.add_book') }}" class="btn">Add a Book</a>
+            <a href="{{ url_for('main.book_list') }}" class="btn">View All Books</a>
+            <a href="{{ url_for('main.dashboard') }}" class="btn">Dashboard</a>
+            <a href="{{ url_for('main.view_cart') }}" class="btn">Cart 🛒</a>
+        {% else %}
+            <a href="{{ url_for('auth.login') }}" class="btn">Login</a>
+            <a href="{{ url_for('auth.register') }}" class="btn">Register</a>
+            <a href="{{ url_for('main.book_list') }}" class="btn">View All Books</a>
+        {% endif %}
+    </div>
+
+    <div class="featured-books">
+        <h2>Featured Books</h2>
+        <p>Add some featured books here to highlight popular titles.</p>
+        <!-- Optional: Show a few books -->
+        <div class="book-preview">
+            {% for book in books[:3] %}
+                <div class="book-card">
+                    <h3>{{ book.title }}</h3>
+                    <p>Author: {{ book.author }}</p>
+                    <p>Price: Rs. {{ book.price }}</p>
+                    <a href="{{ url_for('main.book_detail', book_id=book.id) }}" class="btn">View Details</a>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}
